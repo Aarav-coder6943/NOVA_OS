@@ -22,6 +22,19 @@ Firmware for a small ESP32 handheld device: a 0.96" SSD1306 OLED screen, a push 
 
 Target board: **ESP32 DevKit** with a 128×64 SSD1306 OLED.
 
+## System diagram
+
+```mermaid
+graph LR
+    O["SSD1306 OLED<br/>SDA GPIO 21 / SCK GPIO 22"] --- D["DisplayManager"]
+    B["Push button<br/>GPIO 4 (active-LOW)"] --- E["ESP32 DevKit<br/>NOVA OS firmware"]
+    Z["Piezo buzzer<br/>GPIO 16"] --- BUZ["BuzzerManager"]
+    D --- E
+    BUZ --- E
+    E <-->|"Bluetooth Low Energy"| P["Phone / BLE client"]
+    E -->|"Wi-Fi"| W["Weather API"]
+```
+
 ## Building
 
 Open `NOVA_OS.ino` in the Arduino IDE (or any PlatformIO project pointing at this folder) with an ESP32 board package installed, select your board and upload.

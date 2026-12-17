@@ -1,0 +1,40 @@
+# NOVA OS — ESP32 Handheld Firmware
+
+Firmware for a small ESP32 handheld device: a 0.96" SSD1306 OLED screen, a push button and a piezo buzzer, with Bluetooth Low Energy connectivity, Wi-Fi weather fetching and a modular manager architecture.
+
+## Features
+
+- **BLE manager** — communicate with the device over Bluetooth Low Energy (`BLEManager`)
+- **Display manager** — SSD1306 OLED rendering (`DisplayManager`)
+- **Weather manager** — fetches weather data over Wi-Fi (`WeatherManager`)
+- **Wi-Fi manager** — connection handling (`WiFiManager`)
+- **Buzzer manager** — piezo feedback (`BuzzerManager`)
+
+## Hardware
+
+| Component | Connection |
+|---|---|
+| OLED SDA | GPIO 21 |
+| OLED SCK (SCL) | GPIO 22 |
+| OLED VDD | 3.3V / GND |
+| Push button | GPIO 4 (active-LOW, internal pull-up) |
+| Piezo buzzer | GPIO 16 |
+
+Target board: **ESP32 DevKit** with a 128×64 SSD1306 OLED.
+
+## Building
+
+Open `NOVA_OS.ino` in the Arduino IDE (or any PlatformIO project pointing at this folder) with an ESP32 board package installed, select your board and upload.
+
+## Project Layout
+
+```
+NOVA_OS/
+├── NOVA_OS.ino        # Entry point and setup/loop
+├── config.h           # Pins and settings
+├── BLEManager.*       # Bluetooth Low Energy
+├── DisplayManager.*   # OLED rendering
+├── WeatherManager.*   # Wi-Fi weather fetch
+├── WiFiManager.*      # Wi-Fi connection
+└── BuzzerManager.*    # Piezo feedback
+```
